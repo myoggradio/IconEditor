@@ -17,7 +17,7 @@ public class PixelDialog extends JDialog implements ActionListener
 	private JButton buttb1 = new JButton("save");
 	private JButton buttb2 = new JButton("cancel");
 	private Pixel pixel = null;
-	public PixelDialog(String name)
+	public PixelDialog(String name,Pixel vorbelegung)
 	{
 		super(new JFrame(name));
 		this.setModal(true);
@@ -25,6 +25,11 @@ public class PixelDialog extends JDialog implements ActionListener
 		this.setTitle(name);
 		tf1.setText("0");
 		tf2.setText("0");
+		if (vorbelegung != null)
+		{
+			tf1.setText(vorbelegung.getX() + "");
+			tf2.setText(vorbelegung.getY() + "");
+		}
 		apan.setLayout(new GridLayout(2,2));
 		apan.add(lab1);
 		apan.add(tf1);

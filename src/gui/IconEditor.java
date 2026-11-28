@@ -542,7 +542,7 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 			int dicke = getAnzahl("Bitte Dicke vorgeben",1);
 			aktiveOperation = new SetPixel(dicke);
 			aktiveOperation.pushColor(aktiveColor);
-			PixelDialog pd1 = new PixelDialog("Set Pixel");
+			PixelDialog pd1 = new PixelDialog("Set Pixel",Global.getPixel());
 			Pixel p1 = pd1.getPixel();
 			if (p1 != null) 
 			{
@@ -601,14 +601,14 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 		{
 			aktiveOperation = new DrawLine();
 			aktiveOperation.pushColor(aktiveColor);
-			PixelDialog pd1 = new PixelDialog("Erstes Pixel");
+			PixelDialog pd1 = new PixelDialog("Erstes Pixel",Global.getPixel());
 			Pixel p1 = pd1.getPixel();
 			if (p1 != null)
 			{
 				Global.setPixel(p1);
 				Protokol.write("erstes Pixel erhalten" );
 			}
-			PixelDialog pd2 = new PixelDialog("Zweites Pixel");
+			PixelDialog pd2 = new PixelDialog("Zweites Pixel",null);
 			Pixel p2 = pd2.getPixel();
 			if (p2 != null)
 			{

@@ -1,5 +1,6 @@
 ICONEDITOR=/home/christian/git/iconeditor/
 CLASSPATH=${CLASSPATH}:${ICONEDITOR}/lib/iconeditor.jar
+CLASSPATH=${CLASSPATH}:${ICONEDITOR}/lib/image4j.jar
 CLASSPATH=${CLASSPATH}:${ICONEDITOR}/lib/commons-math3-3.6.1.jar
 cd ${ICONEDITOR}
 echo $CLASSPATH

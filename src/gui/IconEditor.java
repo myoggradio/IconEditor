@@ -535,7 +535,25 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 		}
 		if (quelle == m15) // print
 		{
-			ip.print(ip.getGraphics());
+			File file = new File("/tmp/IconEditor.png");
+			if (file != null)
+			{
+				icon.writeToFile(file);
+			}
+			//
+			ArrayList<String> cmds = new ArrayList<String>();
+			cmds.add("lp");
+			cmds.add("/tmp/IconEditor.png");
+			ProcessBuilder pb = new ProcessBuilder(cmds);
+			try
+			{
+				pb.start();
+			}
+			catch (Exception e)
+			{
+				Protokol.write("IconEditor:actionPerformed:print:Exception:");
+				Protokol.write(e.toString());
+			}
 		}
 		if (quelle == m21 || quelle == buttSetPixel)
 		{

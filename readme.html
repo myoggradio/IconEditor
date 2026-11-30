@@ -89,6 +89,30 @@ Zeigt eine Vorschau des Bildes in Originalgr&ouml;&szlig;e.<br>
 Vorsicht: Sehr gro&szlig;e Bilder passen nicht auf den Bildschirm.<br>
 </p>
 <p>
+Und dann gibt es noch die Filter:<br>
+(1) Rescale<br>
+&Auml;ndert f&uuml;r jedes Pixel die Farbe c nach er Formel c = gain * c + bias<br>
+Die Voreinstellung f&uuml;r gain ist 1.05 und f&uuml;r bias -12.75<br>
+(2) Invert<br>
+Die Farbe c jedes Pixel wird invertiert: c = 255 -c<br>
+(3) Gaussian Smoothing<br>
+Ein komplizierter Algorythmus zum weichzeichnen<br>
+(4) Sobel Edge Detection<br>
+Soll Ecken mehr betonen<br>
+(5) Sharpe with Gain<br>
+Soll mehr Schärfe ins Bild bringen<br>
+(6) Median<br>
+Ordnet jedem Pixel den Median von neun benachbarten Pixeln zu<br>
+(7) ToGray<br>
+Jedem Pixel wird ein Grauton zugeordnet<br>
+(8) FFT<br>
+Fast Fourier Transformation des Bildes<br>
+(9) FFTHighPass<br>
+Fast Fourier Transformation; schneidet hohe Frequenzen heraus<br>
+(19) FFTLowPass<br>
+Es werden niedrige Frequenzen herausgeschnitten<br>
+</p>
+<p>
 Im Ordner "samples" sind Beispiele f&uuml;r Bilder von <a href="http://www.openclipart.org">www.openclipart.org</a>,
 die wir bearbeitet haben. Au&szlig;erdem sind einige Eigenkonstruktionen dabei.
 </p>

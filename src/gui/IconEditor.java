@@ -632,6 +632,7 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 			{
 				Global.setPixel(p2);
 				Protokol.write("zweites Pixel erhalten" );
+				statusPanel.clicked(p2);
 			}
 			aktiveOperation.pushPixel(p1);
 			aktiveOperation.pushPixel(p2);
@@ -822,6 +823,7 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 					neuesPixel.setColor(lastPixel.getColor());
 					icon.setPixel(neuesPixel);
 					Global.setPixel(neuesPixel);
+					statusPanel.clicked(neuesPixel);
 				}
 				lastPixelDX = 0;
 				lastPixelDY = 0;
@@ -843,6 +845,7 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 					neuesPixel.setColor(lastPixel.getColor());
 					icon.setPixel(neuesPixel);
 					Global.setPixel(neuesPixel);
+					statusPanel.clicked(neuesPixel);
 				}
 				lastPixelDX = 0;
 				lastPixelDY = 0;
@@ -864,6 +867,7 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 					neuesPixel.setColor(lastPixel.getColor());
 					icon.setPixel(neuesPixel);
 					Global.setPixel(neuesPixel);
+					statusPanel.clicked(neuesPixel);
 				}
 				lastPixelDX = 0;
 				lastPixelDY = 0;
@@ -885,6 +889,7 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 					neuesPixel.setColor(lastPixel.getColor());
 					icon.setPixel(neuesPixel);
 					Global.setPixel(neuesPixel);
+					statusPanel.clicked(neuesPixel);
 				}
 				lastPixelDX = 0;
 				lastPixelDY = 0;

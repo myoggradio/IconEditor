@@ -8,6 +8,7 @@ public class FillUmgebung implements Operation
 	private Color c1 = null;
 	private Color c = null;
 	private ArrayList<Pixel> exploreList = new ArrayList<Pixel>();
+	private int[][] mappe = null;
 	public String getName()
 	{
 		return "FillUmgebung";
@@ -25,6 +26,16 @@ public class FillUmgebung implements Operation
 	{
 		Protokol.write("FillUmgebung:operate:Start");
 		c1 = p1.getColor();
+		int w = icon.getSize().width;
+		int h = icon.getSize().height;
+		mappe = new int[w][h];
+		for (int i=0;i<w;i++)
+		{
+			for (int j=0;j<h;j++)
+			{
+				mappe[i][j] = 0;
+			}
+		}
 		exploreList.add(p1);	
 		Protokol.write("FillUmgebung:operate:vor Explore");
 		boolean waechst = explore(icon);
@@ -59,42 +70,42 @@ public class FillUmgebung implements Operation
 			Pixel pix6 = icon.getPixel(x-1,y+1);
 			Pixel pix7 = icon.getPixel(x+1,y-1);
 			Pixel pix8 = icon.getPixel(x+1,y+1);
-			if (test(pix1))
+			if (test(pix1,icon))
 			{
 				exploreList.add(pix1);
 				waechst = true;
 			}
-			if (test(pix2))
+			if (test(pix2,icon))
 			{
 				exploreList.add(pix2);
 				waechst = true;
 			}
-			if (test(pix3))
+			if (test(pix3,icon))
 			{
 				exploreList.add(pix3);
 				waechst = true;
 			}
-			if (test(pix4)) 
+			if (test(pix4,icon)) 
 			{
 				exploreList.add(pix4);
 				waechst = true;
 			}
-			if (test(pix5))
+			if (test(pix5,icon))
 			{
 				exploreList.add(pix5);
 				waechst = true;
 			}
-			if (test(pix6))
+			if (test(pix6,icon))
 			{
 				exploreList.add(pix6);
 				waechst = true;
 			}
-			if (test(pix7))
+			if (test(pix7,icon))
 			{
 				exploreList.add(pix7);
 				waechst = true;
 			}
-			if (test(pix8))
+			if (test(pix8,icon))
 			{
 				exploreList.add(pix8);
 				waechst = true;
@@ -102,22 +113,17 @@ public class FillUmgebung implements Operation
 		}
 		return waechst;
 	}
-	public boolean test(Pixel p)
+	public boolean test(Pixel p,Icon icon)
 	{
 		boolean ok = true;
 		int px = p.getX();
+		if (px < 0 | px >= icon.getSize().width) return false;
 		int py = p.getY();
+		if (py < 0 | py >= icon.getSize().height) return false;
+		if (mappe[px][py] == 1) return false; 
 		Color c2 = p.getColor();
 		if (c1.getRGB() != c2.getRGB()) return false;
-		// if (exploreList.contains(p)) return false;
-		int n = exploreList.size();
-		for (int i=0;i<exploreList.size();i++)
-		{
-			Pixel q = exploreList.get(n-i-1);
-			int qx = q.getX();
-			int qy = q.getY();
-			if (px == qx && py == qy) return false;
-		}
+		mappe[px][py] = 1;
 		return ok;
 	}
 	public void reset()

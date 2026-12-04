@@ -12,7 +12,9 @@ public class AdvancedIcon implements Icon
 	public void buildRandom()
 	{
 		pixel = new int[width][height];
-		int c = 0;
+		// int c = 0;
+		Color color = new Color(255,255,255);
+		int c = color.getRGB();
 		for (int i=0;i<width;i++)
 		{
 			for (int j=0;j<height;j++)

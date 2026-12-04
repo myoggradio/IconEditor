@@ -1,0 +1,151 @@
+package operation;
+import core.*;
+import java.awt.*;
+import java.util.ArrayList;
+public class FillUmgebung implements Operation
+{
+	private Pixel p1 = null;
+	private Color c1 = null;
+	private Color c = null;
+	private ArrayList<Pixel> exploreList = new ArrayList<Pixel>();
+	public String getName()
+	{
+		return "FillUmgebung";
+	}
+	public String getStatus()
+	{
+		int ip = 0;
+		int ic = 0;
+		if (p1 != null) ip++;
+		if (c != null) ic++;
+		String erg = ic + ":" + ip;
+		return erg;
+	}
+	public Icon operate(Icon icon) 
+	{
+		Protokol.write("FillUmgebung:operate:Start");
+		c1 = p1.getColor();
+		exploreList.add(p1);	
+		Protokol.write("FillUmgebung:operate:vor Explore");
+		boolean waechst = explore(icon);
+		while (waechst)
+		{
+			waechst = explore(icon);
+		}
+		int x = exploreList.size();
+		Protokol.write("FillUmgebung:operate:nach Explore: " + x);
+		for (int i=0;i<exploreList.size();i++)
+		{
+			Pixel q = exploreList.get(i);
+			q.setColor(c);
+			icon.setPixel(q);
+		}
+		Protokol.write("FillUmgebung:operate:Ende");
+		return icon;
+	}
+	public boolean explore(Icon icon)
+	{
+		boolean waechst = false;
+		for (int i=0;i<exploreList.size();i++)
+		{
+			Pixel pixel = exploreList.get(i);
+			int x = pixel.getX();
+			int y = pixel.getY();
+			Pixel pix1 = icon.getPixel(x-1,y);
+			Pixel pix2 = icon.getPixel(x+1,y);
+			Pixel pix3 = icon.getPixel(x,y-1);
+			Pixel pix4 = icon.getPixel(x,y+1);
+			Pixel pix5 = icon.getPixel(x-1,y-1);
+			Pixel pix6 = icon.getPixel(x-1,y+1);
+			Pixel pix7 = icon.getPixel(x+1,y-1);
+			Pixel pix8 = icon.getPixel(x+1,y+1);
+			if (test(pix1))
+			{
+				exploreList.add(pix1);
+				waechst = true;
+			}
+			if (test(pix2))
+			{
+				exploreList.add(pix2);
+				waechst = true;
+			}
+			if (test(pix3))
+			{
+				exploreList.add(pix3);
+				waechst = true;
+			}
+			if (test(pix4)) 
+			{
+				exploreList.add(pix4);
+				waechst = true;
+			}
+			if (test(pix5))
+			{
+				exploreList.add(pix5);
+				waechst = true;
+			}
+			if (test(pix6))
+			{
+				exploreList.add(pix6);
+				waechst = true;
+			}
+			if (test(pix7))
+			{
+				exploreList.add(pix7);
+				waechst = true;
+			}
+			if (test(pix8))
+			{
+				exploreList.add(pix8);
+				waechst = true;
+			}
+		}
+		return waechst;
+	}
+	public boolean test(Pixel p)
+	{
+		boolean ok = true;
+		int px = p.getX();
+		int py = p.getY();
+		Color c2 = p.getColor();
+		if (c1.getRGB() != c2.getRGB()) return false;
+		// if (exploreList.contains(p)) return false;
+		int n = exploreList.size();
+		for (int i=0;i<exploreList.size();i++)
+		{
+			Pixel q = exploreList.get(n-i-1);
+			int qx = q.getX();
+			int qy = q.getY();
+			if (px == qx && py == qy) return false;
+		}
+		return ok;
+	}
+	public void reset()
+	{
+		p1 = null;
+	}
+	public boolean isReady() 
+	{
+		boolean erg = true;
+		if (p1 == null) erg = false;
+		if (c == null) erg = false;
+		return erg;
+	}
+	public void pushColor(Color c) 
+	{
+		this.c = c;
+	}
+	public void pushPixel(Pixel p) 
+	{
+		p1 = p;		
+	}
+	public Operation copy()
+	{
+		FillUmgebung erg = new FillUmgebung();
+		erg.p1 = p1.copy();
+		erg.c = c;
+		return erg;
+	}
+
+}
+

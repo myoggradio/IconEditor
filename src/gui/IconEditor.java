@@ -46,6 +46,7 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 	private JMenuItem m21 = new JMenuItem("SetPixel");
 	private JMenuItem m22 = new JMenuItem("FillBox");
 	private JMenuItem m22a = new JMenuItem("FillBackground");
+	private JMenuItem m22b = new JMenuItem("FillUmgebung");
 	private JMenuItem m23 = new JMenuItem("FillCircle");
 	private JMenuItem m24 = new JMenuItem("Rotate");
 	private JMenuItem m25 = new JMenuItem("FillEllipse");
@@ -122,6 +123,7 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 		m21.addActionListener(this);
 		m22.addActionListener(this);
 		m22a.addActionListener(this);
+		m22b.addActionListener(this);
 		m23.addActionListener(this);
 		m24.addActionListener(this);
 		m25.addActionListener(this);
@@ -172,6 +174,7 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 		m2.add(m21);
 		m2.add(m22);
 		m2.add(m22a);
+		m2.add(m22b);
 		m2.add(m28);
 		m2.add(m23);
 		m2.add(m25);
@@ -573,6 +576,11 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 		if (quelle == m22 || quelle == buttFillBox)
 		{
 			aktiveOperation = new FillBox();
+			aktiveOperation.pushColor(aktiveColor);
+		}
+		if (quelle == m22b)
+		{
+			aktiveOperation = new FillUmgebung();
 			aktiveOperation.pushColor(aktiveColor);
 		}
 		if (quelle == m22a)

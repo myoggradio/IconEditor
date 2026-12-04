@@ -219,8 +219,8 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 		menu.add(m6);
 		menu.add(m2);
 		menu.add(m3);
-		menu.add(m4);
 		menu.add(m7);
+		menu.add(m4);
 		this.setJMenuBar(menu);
 		ip.addListener(this);
 		cp.addColorListener(this);
@@ -808,92 +808,94 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 			aktiveOperation = new FFTLowPass();
 			operate();
 		}
-		if (quelle == m71)
+		if (quelle == m71) // LEFT
 		{
 			lastPixel = Global.getPixel();
 			if (lastPixel != null)
 			{
+				int x = lastPixel.getX();
+				int y = lastPixel.getY();
 				int anzahl = getAnzahl("Bitte Laenge vorgeben",1);
-				for (int i=0;i<anzahl;i++)
-				{
-					lastPixelDX = lastPixelDX - 1;
-					Pixel neuesPixel = Factory.getPixel();
-					neuesPixel.setX(lastPixelDX + lastPixel.getX());
-					neuesPixel.setY(lastPixelDY + lastPixel.getY());
-					neuesPixel.setColor(lastPixel.getColor());
-					icon.setPixel(neuesPixel);
-					Global.setPixel(neuesPixel);
-					statusPanel.clicked(neuesPixel);
-				}
-				lastPixelDX = 0;
-				lastPixelDY = 0;
-				init();
+				x = x - anzahl;
+				if (x < 0) x = 0;
+				Pixel p2 = Factory.getPixel();
+				p2.setX(x);
+				p2.setY(y);
+				aktiveOperation = new DrawLine();
+				Global.setPixel(p2);
+				statusPanel.clicked(p2);
+				aktiveOperation.pushPixel(lastPixel);
+				aktiveOperation.pushPixel(p2);
+				aktiveOperation.pushColor(aktiveColor);
+				operate();
 			}
 		}
-		if (quelle == m72)
+		if (quelle == m72) // RIGHT
 		{
 			lastPixel = Global.getPixel();
 			if (lastPixel != null)
 			{
+				int x = lastPixel.getX();
+				int y = lastPixel.getY();
 				int anzahl = getAnzahl("Bitte Laenge vorgeben",1);
-				for (int i=0;i<anzahl;i++)
-				{
-					lastPixelDX = lastPixelDX + 1;
-					Pixel neuesPixel = Factory.getPixel();
-					neuesPixel.setX(lastPixelDX + lastPixel.getX());
-					neuesPixel.setY(lastPixelDY + lastPixel.getY());
-					neuesPixel.setColor(lastPixel.getColor());
-					icon.setPixel(neuesPixel);
-					Global.setPixel(neuesPixel);
-					statusPanel.clicked(neuesPixel);
-				}
-				lastPixelDX = 0;
-				lastPixelDY = 0;
-				init();
+				x = x + anzahl;
+				int breite = ip.getWidth();
+				if (x > breite) x = breite;
+				Pixel p2 = Factory.getPixel();
+				p2.setX(x);
+				p2.setY(y);
+				aktiveOperation = new DrawLine();
+				Global.setPixel(p2);
+				statusPanel.clicked(p2);
+				aktiveOperation.pushPixel(lastPixel);
+				aktiveOperation.pushPixel(p2);
+				aktiveOperation.pushColor(aktiveColor);
+				operate();
 			}
 		}
-		if (quelle == m73)
+		if (quelle == m73) // DOWN
 		{
 			lastPixel = Global.getPixel();
 			if (lastPixel != null)
 			{
+				int x = lastPixel.getX();
+				int y = lastPixel.getY();
 				int anzahl = getAnzahl("Bitte Laenge vorgeben",1);
-				for (int i=0;i<anzahl;i++)
-				{
-					lastPixelDY = lastPixelDY - 1;
-					Pixel neuesPixel = Factory.getPixel();
-					neuesPixel.setX(lastPixelDX + lastPixel.getX());
-					neuesPixel.setY(lastPixelDY + lastPixel.getY());
-					neuesPixel.setColor(lastPixel.getColor());
-					icon.setPixel(neuesPixel);
-					Global.setPixel(neuesPixel);
-					statusPanel.clicked(neuesPixel);
-				}
-				lastPixelDX = 0;
-				lastPixelDY = 0;
-				init();
+				y = y - anzahl;
+				if (y < 0) y = 0;
+				Pixel p2 = Factory.getPixel();
+				p2.setX(x);
+				p2.setY(y);
+				aktiveOperation = new DrawLine();
+				Global.setPixel(p2);
+				statusPanel.clicked(p2);
+				aktiveOperation.pushPixel(lastPixel);
+				aktiveOperation.pushPixel(p2);
+				aktiveOperation.pushColor(aktiveColor);
+				operate();
 			}
 		}
-		if (quelle == m74)
+		if (quelle == m74) // UP
 		{
 			lastPixel = Global.getPixel();
 			if (lastPixel != null)
 			{
+				int x = lastPixel.getX();
+				int y = lastPixel.getY();
 				int anzahl = getAnzahl("Bitte Laenge vorgeben",1);
-				for (int i=0;i<anzahl;i++)
-				{
-					lastPixelDY = lastPixelDY + 1;
-					Pixel neuesPixel = Factory.getPixel();
-					neuesPixel.setX(lastPixelDX + lastPixel.getX());
-					neuesPixel.setY(lastPixelDY + lastPixel.getY());
-					neuesPixel.setColor(lastPixel.getColor());
-					icon.setPixel(neuesPixel);
-					Global.setPixel(neuesPixel);
-					statusPanel.clicked(neuesPixel);
-				}
-				lastPixelDX = 0;
-				lastPixelDY = 0;
-				init();
+				y = y + anzahl;
+				int hoehe = ip.getHeight();
+				if (y > hoehe) y = hoehe;
+				Pixel p2 = Factory.getPixel();
+				p2.setX(x);
+				p2.setY(y);
+				aktiveOperation = new DrawLine();
+				Global.setPixel(p2);
+				statusPanel.clicked(p2);
+				aktiveOperation.pushPixel(lastPixel);
+				aktiveOperation.pushPixel(p2);
+				aktiveOperation.pushColor(aktiveColor);
+				operate();
 			}
 		}
 		if (quelle == m75)

@@ -8,7 +8,7 @@ public class FillUmgebung implements Operation
 	private Color c1 = null;
 	private Color c = null;
 	private ArrayList<Pixel> exploreList = new ArrayList<Pixel>();
-	private int[][] mappe = null;
+	private boolean[][] mappe = null;
 	public String getName()
 	{
 		return "FillUmgebung";
@@ -28,12 +28,12 @@ public class FillUmgebung implements Operation
 		c1 = p1.getColor();
 		int w = icon.getSize().width;
 		int h = icon.getSize().height;
-		mappe = new int[w][h];
+		mappe = new boolean[w][h];
 		for (int i=0;i<w;i++)
 		{
 			for (int j=0;j<h;j++)
 			{
-				mappe[i][j] = 0;
+				mappe[i][j] = false;
 			}
 		}
 		exploreList.add(p1);	
@@ -120,10 +120,12 @@ public class FillUmgebung implements Operation
 		if (px < 0 | px >= icon.getSize().width) return false;
 		int py = p.getY();
 		if (py < 0 | py >= icon.getSize().height) return false;
-		if (mappe[px][py] == 1) return false; 
+		if (mappe[px][py]) return false; 
 		Color c2 = p.getColor();
-		if (c1.getRGB() != c2.getRGB()) return false;
-		mappe[px][py] = 1;
+		int distance = Math.abs(c1.getBlue() - c2.getBlue()) + Math.abs(c1.getGreen() - c2.getGreen()) + Math.abs(c1.getRed() - c2.getRed());
+		if (distance > Parameter.colorDistance) return false;
+		//if (c1.getRGB() != c2.getRGB()) return false;
+		mappe[px][py] = true;
 		return ok;
 	}
 	public void reset()

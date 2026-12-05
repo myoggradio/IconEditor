@@ -1,6 +1,7 @@
 package operation;
 import core.*;
 import java.awt.*;
+import java.io.File;
 public class ChangeColor implements Operation
 {
 	private Pixel p = null;
@@ -20,6 +21,7 @@ public class ChangeColor implements Operation
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		Color pc = p.getColor();
 		int width = icon.getSize().width;
 		int height = icon.getSize().height;
@@ -76,5 +78,9 @@ public class ChangeColor implements Operation
 		erg.c = c;
 		return erg;
 	}
-
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
+	}
 }

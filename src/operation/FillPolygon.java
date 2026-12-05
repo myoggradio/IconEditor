@@ -1,6 +1,7 @@
 package operation;
 import core.*;
 import java.awt.*;
+import java.io.File;
 import java.util.*;
 public class FillPolygon implements Operation
 {
@@ -20,6 +21,7 @@ public class FillPolygon implements Operation
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		int width = icon.getSize().width;
 		int height = icon.getSize().height;
 		for (int i=0;i<width;i++)
@@ -108,5 +110,10 @@ public class FillPolygon implements Operation
 			}
 		}
 		return erg;
+	}
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
 	}
 }

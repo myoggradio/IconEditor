@@ -1,6 +1,7 @@
 package operation;
 import core.*;
 import java.awt.*;
+import java.io.File;
 public class Invert implements Operation
 {
 	public String getName()
@@ -16,6 +17,7 @@ public class Invert implements Operation
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		Protokol.write("Invert:operate:start");
 		int width = icon.getSize().width;
 		int height = icon.getSize().height;
@@ -70,5 +72,9 @@ public class Invert implements Operation
 		int erg = 255 - i;
 		return erg;
 	}
-
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
+	}
 }

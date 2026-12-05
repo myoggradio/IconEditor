@@ -19,6 +19,7 @@ public class InsertImage implements Operation
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		int x1 = p1.getX();
 		int y1 = p1.getY();
 		if (insert != null)
@@ -105,5 +106,9 @@ public class InsertImage implements Operation
 		}
 		return erg;
 	}
-
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
+	}
 }

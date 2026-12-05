@@ -1,6 +1,7 @@
 package operation;
 import core.*;
 import java.awt.*;
+import java.io.File;
 public class FillEllipse implements Operation
 {
 	private Pixel f1 = null; // Brennpunkt (Focus) 1
@@ -24,6 +25,7 @@ public class FillEllipse implements Operation
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		Protokol.write("FillEllipse:operate:start");
 		int width = icon.getSize().width;
 		int height = icon.getSize().height;
@@ -91,5 +93,9 @@ public class FillEllipse implements Operation
 		erg.c = c;
 		return erg;
 	}
-
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
+	}
 }

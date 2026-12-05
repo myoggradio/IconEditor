@@ -1,6 +1,7 @@
 package operation;
 import core.*;
 import java.awt.*;
+import java.io.File;
 import java.util.*;
 public class SwitchColor implements Operation
 {
@@ -21,6 +22,7 @@ public class SwitchColor implements Operation
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		Color c1 = p1.getColor();
 		Color c2 = p2.getColor();
 		ArrayList<Pixel> al1 = new ArrayList<Pixel>();
@@ -97,5 +99,9 @@ public class SwitchColor implements Operation
 		erg.p2 = p2.copy();
 		return erg;
 	}
-
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
+	}
 }

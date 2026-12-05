@@ -1,6 +1,7 @@
 package operation;
 import core.*;
 import java.awt.*;
+import java.io.File;
 public class ToGray implements Operation
 {
 	public String getName()
@@ -16,6 +17,7 @@ public class ToGray implements Operation
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		Protokol.write("ToGray:operate:start");
 		int width = icon.getSize().width;
 		int height = icon.getSize().height;
@@ -65,5 +67,10 @@ public class ToGray implements Operation
 		int m = (r+g+b)/3;
 		Color erg = new Color(m,m,m);
 		return erg;
+	}
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
 	}
 }

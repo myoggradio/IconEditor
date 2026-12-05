@@ -1,6 +1,7 @@
 package operation;
 import core.*;
 import java.awt.*;
+import java.io.File;
 public class ShiftIcon implements Operation
 {
 	private Pixel p1 = null;
@@ -18,6 +19,7 @@ public class ShiftIcon implements Operation
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		int dx = p1.getX();
 		int dy = p1.getY();
 		int width = icon.getSize().width;
@@ -64,5 +66,10 @@ public class ShiftIcon implements Operation
 		ShiftIcon erg = new ShiftIcon();
 		erg.p1 = p1.copy();
 		return erg;
+	}
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
 	}
 }

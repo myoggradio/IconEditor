@@ -1,6 +1,7 @@
 package operation;
 import core.*;
 import java.awt.*;
+import java.io.File;
 public class FillBackground implements Operation
 {
 	private Color c = new Color(255,255,255);
@@ -17,6 +18,7 @@ public class FillBackground implements Operation
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		Protokol.write("FillBackground:operate:start");
 		int width = icon.getSize().width;
 		int height = icon.getSize().height;
@@ -56,5 +58,10 @@ public class FillBackground implements Operation
 	{
 		FillBackground erg = new FillBackground();
 		return erg;
+	}
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
 	}
 }

@@ -2,6 +2,8 @@ package operation;
 import core.*;
 import math.*;
 import java.awt.*;
+import java.io.File;
+
 import org.apache.commons.math3.complex.Complex;
 public class FFT implements Operation
 {
@@ -32,6 +34,7 @@ public class FFT implements Operation
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		Protokol.write("FFT:operate:start");
 		long start = System.currentTimeMillis();
 		int width = icon.getSize().width;
@@ -133,5 +136,10 @@ public class FFT implements Operation
 	{
 		FFT erg = new FFT();
 		return erg;
+	}
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
 	}
 }

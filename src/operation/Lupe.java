@@ -2,6 +2,7 @@ package operation;
 import core.*;
 import gui.*;
 import java.awt.*;
+import java.io.File;
 public class Lupe implements Operation,IconListener
 {
 	private int dx = 0;
@@ -27,6 +28,7 @@ public class Lupe implements Operation,IconListener
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		Protokol.write("Lupe:operate:gestartet");
 		this.icon = icon;
 		x1 = p1.getX();
@@ -144,5 +146,10 @@ public class Lupe implements Operation,IconListener
 			Protokol.write("Lupe:done:Exception:");
 			Protokol.write(e.toString());
 		}
+	}
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
 	}
 }

@@ -1,6 +1,7 @@
 package operation;
 import core.*;
 import java.awt.*;
+import java.io.File;
 public class Rotate implements Operation
 {
 	public String getName()
@@ -16,6 +17,7 @@ public class Rotate implements Operation
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		Protokol.write("Rotate:operate:start");
 		int width = icon.getSize().width;
 		int height = icon.getSize().height;
@@ -57,5 +59,9 @@ public class Rotate implements Operation
 		Rotate erg = new Rotate();
 		return erg;
 	}
-
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
+	}
 }

@@ -8,6 +8,7 @@ import core.Factory;
 import core.TextImage;
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.io.File;
 public class InsertText implements Operation
 {
 	private Color c = null;
@@ -28,6 +29,7 @@ public class InsertText implements Operation
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		TextImage ti = Factory.getTextImage();
 		int n = 0;
 		try 
@@ -129,5 +131,9 @@ public class InsertText implements Operation
 		}
 		return erg;
 	}
-
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
+	}
 }

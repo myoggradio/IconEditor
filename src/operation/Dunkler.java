@@ -1,6 +1,7 @@
 package operation;
 import core.*;
 import java.awt.*;
+import java.io.File;
 public class Dunkler implements Operation
 {
 	public String getName()
@@ -16,6 +17,7 @@ public class Dunkler implements Operation
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		Protokol.write("Dunkler:operate:start");
 		int width = icon.getSize().width;
 		int height = icon.getSize().height;
@@ -87,5 +89,9 @@ public class Dunkler implements Operation
 		}
 		return erg;
 	}
-
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
+	}
 }

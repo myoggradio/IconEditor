@@ -1,6 +1,7 @@
 package operation;
 import core.*;
 import java.awt.*;
+import java.io.File;
 public class SetPixel implements Operation
 {
 	private Pixel pixel = null;
@@ -25,6 +26,7 @@ public class SetPixel implements Operation
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		if (pixel == null) Protokol.write("SetPixel:operate:pixel is null");
 		if (c == null) Protokol.write("SetPixel:operate:c is null");
 		pixel.setColor(c);
@@ -71,5 +73,9 @@ public class SetPixel implements Operation
 		erg.c = c;
 		return erg;
 	}
-
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
+	}
 }

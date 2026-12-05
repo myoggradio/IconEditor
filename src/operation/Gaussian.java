@@ -1,6 +1,7 @@
 package operation;
 import core.*;
 import java.awt.*;
+import java.io.File;
 public class Gaussian implements Operation
 {
 	private double[][]K = new double[5][5];
@@ -52,6 +53,7 @@ public class Gaussian implements Operation
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		Protokol.write("Gaussian:operate:start");
 		int width = icon.getSize().width;
 		int height = icon.getSize().height;
@@ -128,5 +130,10 @@ public class Gaussian implements Operation
 	{
 		Gaussian erg = new Gaussian();
 		return erg;
+	}
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
 	}
 }

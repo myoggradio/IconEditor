@@ -1,6 +1,7 @@
 package operation;
 import core.*;
 import java.awt.*;
+import java.io.File;
 import java.util.ArrayList;
 public class FillUmgebung implements Operation
 {
@@ -24,6 +25,7 @@ public class FillUmgebung implements Operation
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		Protokol.write("FillUmgebung:operate:Start");
 		c1 = p1.getColor();
 		int w = icon.getSize().width;
@@ -122,8 +124,8 @@ public class FillUmgebung implements Operation
 		if (py < 0 | py >= icon.getSize().height) return false;
 		if (mappe[px][py]) return false; 
 		Color c2 = p.getColor();
-		int distance = Math.abs(c1.getBlue() - c2.getBlue()) + Math.abs(c1.getGreen() - c2.getGreen()) + Math.abs(c1.getRed() - c2.getRed());
-		if (distance > Parameter.colorDistance) return false;
+		int colorDistance = Math.abs(c1.getBlue() - c2.getBlue()) + Math.abs(c1.getGreen() - c2.getGreen()) + Math.abs(c1.getRed() - c2.getRed());
+		if (colorDistance > Parameter.colorDistance) return false;
 		//if (c1.getRGB() != c2.getRGB()) return false;
 		mappe[px][py] = true;
 		return ok;
@@ -154,6 +156,10 @@ public class FillUmgebung implements Operation
 		erg.c = c;
 		return erg;
 	}
-
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
+	}
 }
 

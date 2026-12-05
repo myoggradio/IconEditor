@@ -10,4 +10,5 @@ public interface Operation
 	public Operation copy();
 	public String getName();
 	public String getStatus();
+	public void save(Icon icon);
 }

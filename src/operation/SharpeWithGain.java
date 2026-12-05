@@ -1,6 +1,7 @@
 package operation;
 import core.*;
 import java.awt.*;
+import java.io.File;
 public class SharpeWithGain implements Operation
 {
 	private double[][]K1 = new double[3][3];
@@ -37,6 +38,7 @@ public class SharpeWithGain implements Operation
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		Protokol.write("SharpWithGain:operate:start");
 		int width = icon.getSize().width;
 		int height = icon.getSize().height;
@@ -113,5 +115,10 @@ public class SharpeWithGain implements Operation
 	{
 		SharpeWithGain erg = new SharpeWithGain();
 		return erg;
+	}
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
 	}
 }

@@ -1,6 +1,7 @@
 package operation;
 import core.*;
 import java.awt.*;
+import java.io.File;
 public class Rescale implements Operation
 {
 	public String getName()
@@ -16,6 +17,7 @@ public class Rescale implements Operation
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		Protokol.write("Rescale:operate:start");
 		int width = icon.getSize().width;
 		int height = icon.getSize().height;
@@ -82,5 +84,10 @@ public class Rescale implements Operation
 			}
 		}
 		return erg;
+	}
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
 	}
 }

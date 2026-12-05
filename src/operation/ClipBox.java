@@ -1,6 +1,7 @@
 package operation;
 import core.*;
 import java.awt.*;
+import java.io.File;
 public class ClipBox implements Operation
 {
 	private Pixel p1 = null;
@@ -20,6 +21,7 @@ public class ClipBox implements Operation
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		Protokol.write("ClipBox:operate:gestartet");
 		Icon erg = Factory.getIcon();
 		int x1 = p1.getX();
@@ -84,6 +86,11 @@ public class ClipBox implements Operation
 		erg.p1 = p1.copy();
 		erg.p2 = p2.copy();
 		return erg;
+	}
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
 	}
 
 }

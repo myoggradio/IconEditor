@@ -2,6 +2,8 @@ package operation;
 import core.*;
 import math.*;
 import java.awt.*;
+import java.io.File;
+
 import org.apache.commons.math3.complex.Complex;
 public class FFTHighPass implements Operation
 {
@@ -32,6 +34,7 @@ public class FFTHighPass implements Operation
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		Protokol.write("FFTHighPass:operate:start");
 		long start = System.currentTimeMillis();
 		double rmax = Parameter.rmax;
@@ -152,5 +155,10 @@ public class FFTHighPass implements Operation
 	{
 		FFTHighPass erg = new FFTHighPass();
 		return erg;
+	}
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
 	}
 }

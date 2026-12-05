@@ -1,6 +1,7 @@
 package operation;
 import core.*;
 import java.awt.*;
+import java.io.File;
 import java.util.ArrayList;
 public class FillMaxUmgebung implements Operation
 {
@@ -29,6 +30,7 @@ public class FillMaxUmgebung implements Operation
 	}
 	public Icon operate(Icon icon) 
 	{
+		save(icon);
 		Protokol.write("FillUmgebung:operate:Start");
 		c1 = p1.getColor();
 		int w = icon.getSize().width;
@@ -161,6 +163,10 @@ public class FillMaxUmgebung implements Operation
 		erg.c = c;
 		return erg;
 	}
-
+	@Override
+	public void save(Icon icon) 
+	{
+		icon.writeToFile(new File("/tmp/IconEditor.png"));
+	}
 }
 

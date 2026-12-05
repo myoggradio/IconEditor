@@ -8,7 +8,7 @@ public class MaxLaengeDialog extends JDialog implements ActionListener
 	public static final long serialVersionUID= 0;
 	private JPanel cpan = new JPanel();
 	private JPanel apan = new JPanel();
-	private JLabel lab1 = new JLabel("x-Position");
+	private JLabel lab1 = new JLabel("maximale Laenge");
 	private JTextField tf1 = new JTextField(20);
 	private JPanel bpan = new JPanel();
 	private JPanel bpanx = new JPanel();

@@ -102,6 +102,7 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 	private JButton buttInsertImage = null;
 	private JButton buttLupe = null;
 	private JButton buttInsertText = null;
+	private JButton buttMaxUmgebung = null;
 	private JPanel cpan = new JPanel();
 	private Operation aktiveOperation = new SetPixel(1);
 	private Color aktiveColor = cp.getColor();
@@ -338,6 +339,12 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 		buttInsertText.setToolTipText("InsertText");
 		buttInsertText.addActionListener(this);
 		//
+		URL urlMaxUmgebung = locator.getURL("tb17.png");
+		ImageIcon iconMaxUmgebung = new ImageIcon(urlMaxUmgebung);
+		buttMaxUmgebung = new JButton(iconMaxUmgebung);
+		buttMaxUmgebung.setToolTipText("MaxUmgebung");
+		buttMaxUmgebung.addActionListener(this);
+		//
 		tb.add(buttSetPixel);
 		tb.add(buttFillBox);
 		tb.add(buttEraseBox);
@@ -354,6 +361,7 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 		tb.add(buttInsertImage);
 		tb.add(buttLupe);
 		tb.add(buttInsertText);
+		tb.add(buttMaxUmgebung);
 	}
 	public int onClose()
 	{
@@ -581,7 +589,7 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 			aktiveOperation = new FillBox();
 			aktiveOperation.pushColor(aktiveColor);
 		}
-		if (quelle == m22c)
+		if (quelle == m22c || quelle == buttMaxUmgebung)
 		{
 			MaxLaengeDialog mld1 = new MaxLaengeDialog();
 			int max = mld1.getMax();

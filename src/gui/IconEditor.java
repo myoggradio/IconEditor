@@ -47,6 +47,7 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 	private JMenuItem m22 = new JMenuItem("FillBox");
 	private JMenuItem m22a = new JMenuItem("FillBackground");
 	private JMenuItem m22b = new JMenuItem("FillUmgebung");
+	private JMenuItem m22c = new JMenuItem("FillMaxUmgebung");
 	private JMenuItem m23 = new JMenuItem("FillCircle");
 	private JMenuItem m24 = new JMenuItem("Rotate");
 	private JMenuItem m25 = new JMenuItem("FillEllipse");
@@ -124,6 +125,7 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 		m22.addActionListener(this);
 		m22a.addActionListener(this);
 		m22b.addActionListener(this);
+		m22c.addActionListener(this);
 		m23.addActionListener(this);
 		m24.addActionListener(this);
 		m25.addActionListener(this);
@@ -175,6 +177,7 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 		m2.add(m22);
 		m2.add(m22a);
 		m2.add(m22b);
+		m2.add(m22c);
 		m2.add(m28);
 		m2.add(m23);
 		m2.add(m25);
@@ -577,6 +580,16 @@ public class IconEditor extends Menu implements PixelListener,ColorListener
 		{
 			aktiveOperation = new FillBox();
 			aktiveOperation.pushColor(aktiveColor);
+		}
+		if (quelle == m22c)
+		{
+			MaxLaengeDialog mld1 = new MaxLaengeDialog();
+			int max = mld1.getMax();
+			if (max != 0)
+			{
+				aktiveOperation = new FillMaxUmgebung(max);
+				aktiveOperation.pushColor(aktiveColor);
+			}
 		}
 		if (quelle == m22b)
 		{

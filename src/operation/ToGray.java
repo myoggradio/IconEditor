@@ -71,6 +71,7 @@ public class ToGray implements Operation
 	@Override
 	public void save(Icon icon) 
 	{
-		icon.writeToFile(new File("/tmp/IconEditor.png"));
+		if (Parameter.os.equals("windows")) icon.writeToFile(new File("C:\\tmp\\IconEditor.png"));
+		if (Parameter.os.equals("linux")) icon.writeToFile(new File("/tmp/IconEditor.png"));
 	}
 }

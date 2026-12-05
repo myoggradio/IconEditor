@@ -32,7 +32,10 @@ public class SimpleUndoManager implements UndoManager
 				for (int i=0;i<pos;i++)
 				{
 					Operation op = ops[i];
+					String os = Parameter.os;
+					Parameter.os = "unsave"; // Beim undo/redo kein Backup bei jeder Operation
 					erg = op.operate(erg);
+					Parameter.os = os;
 				}
 			}
 		}
@@ -48,7 +51,10 @@ public class SimpleUndoManager implements UndoManager
 			for (int i=0;i<pos;i++)
 			{
 				Operation op = ops[i];
+				String os = Parameter.os;
+				Parameter.os = "unsave"; // Beim undo/redo kein Backup bei jeder Operation
 				erg = op.operate(erg);
+				Parameter.os = os;
 			}
 		}
 		return erg;

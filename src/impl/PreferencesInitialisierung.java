@@ -7,6 +7,14 @@ public class PreferencesInitialisierung implements Initialisierung
 	public void start()
 	{
 		Protokol.write("PreferencesInitialisierung:start:" + Parameter.version);
+		String os = System.getProperty("os.name");
+		if (os != null)
+		{
+			os = os.toLowerCase();
+			Protokol.write("PreferencesInitialisierung:start:os: " + os);
+			if (os.contains("w")) Parameter.os = "windows";
+			if (os.contains("x")) Parameter.os = "linux";
+		}
 		try
 		{
 			String s = prefs.get("iconeditor_miniconwidth",null);

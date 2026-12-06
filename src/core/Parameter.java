@@ -1,7 +1,7 @@
 package core;
 public class Parameter 
 {
-	public static String version = "Version 0.53 - 05.12.2026";
+	public static String version = "Version 0.54 - 06.12.2026";
 	public static String os = "unkown";
 	public static String license = "GPL Version 2 and 3";
 	public static String iniDatei = "IconEditor.ini";

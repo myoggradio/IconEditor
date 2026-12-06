@@ -53,7 +53,7 @@ public class ShowDifferenz implements Operation
 				if (p7 != null) deltab7 = Math.abs(p.getColor().getBlue() - p7.getColor().getBlue());
 				if (p8 != null) deltab8 = Math.abs(p.getColor().getBlue() - p8.getColor().getBlue());
 				int deltab = (deltab1 + deltab2 + deltab3 +deltab4 + deltab5 + deltab6 + deltab7 + deltab8);
-				if (deltab > 255) deltab = 255;
+				if (deltab >= Parameter.colorDistance) deltab = 255;
 				if (deltab < Parameter.colorDistance) deltab = 0;
 				int deltag1 = 0;
 				int deltag2 = 0;
@@ -72,7 +72,7 @@ public class ShowDifferenz implements Operation
 				if (p7 != null) deltag7 = Math.abs(p.getColor().getGreen() - p7.getColor().getGreen());
 				if (p8 != null) deltag8 = Math.abs(p.getColor().getGreen() - p8.getColor().getGreen());
 				int deltag = (deltag1 + deltag2 + deltag3 +deltag4 + deltag5 + deltag6 + deltag7 + deltag8);
-				if (deltag > 255) deltag = 255;
+				if (deltag >= Parameter.colorDistance) deltag = 255;
 				if (deltag < Parameter.colorDistance) deltag = 0;
 				int deltar1 = 0;
 				int deltar2 = 0;
@@ -91,7 +91,7 @@ public class ShowDifferenz implements Operation
 				if (p7 != null) deltar7 = Math.abs(p.getColor().getRed() - p7.getColor().getRed());
 				if (p8 != null) deltar8 = Math.abs(p.getColor().getRed() - p8.getColor().getRed());
 				int deltar = (deltar1 + deltar2 + deltar3 +deltar4 + deltar5 + deltar6 + deltar7 + deltar8);
-				if (deltar > 255) deltar = 255;
+				if (deltar >= Parameter.colorDistance) deltar = 255;
 				if (deltar < Parameter.colorDistance) deltar = 0;
 				Pixel q = Factory.getPixel();
 				q.setX(i);
